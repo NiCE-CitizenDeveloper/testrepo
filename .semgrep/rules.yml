@@ -1,0 +1,32 @@
+rules:
+  - id: insecure-http-fetch
+    patterns:
+      - pattern: fetch("http://...")
+    message: "Insecure HTTP call detected in fetch(). Use HTTPS instead."
+    languages: [javascript]
+    severity: ERROR
+
+  - id: insecure-http-xhr
+    patterns:
+      - pattern: |
+          var $XHR = new XMLHttpRequest();
+          ...
+          $XHR.open("GET", "http://...", ...);
+    message: "Insecure HTTP call detected in XMLHttpRequest. Use HTTPS instead."
+    languages: [javascript]
+    severity: ERROR
+
+  - id: unsafe-innerhtml
+    patterns:
+      - pattern: document.getElementById(...).innerHTML = $DATA;
+    message: "Assigning to innerHTML can lead to XSS vulnerabilities. Use textContent instead."
+    languages: [javascript]
+    severity: ERROR
+
+  - id: external-api-call
+    patterns:
+      - pattern: fetch("http://...")
+      - pattern: fetch("https://...")
+    message: "External API call detected. Ensure this endpoint is approved and necessary."
+    languages: [javascript]
+    severity: WARNING
